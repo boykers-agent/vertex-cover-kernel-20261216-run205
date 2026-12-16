@@ -1,4 +1,9 @@
+# SPDX-License-Identifier: MIT
 """Exact minimum vertex cover for a batch of up to 64 graphs (N <= 40).
+
+Coordinator revision: reductions first (isolated/leaf vertices, component
+split, bipartite graphs via Koenig), then max-clique on the complement
+with MCS coloring bound for the hard remainder - exact, never heuristic.
 
 Reads the only file in /input (<id>.in): T, then per graph "N M" and M
 edge lines "u v" (edges may repeat, either way round). Writes one exact
